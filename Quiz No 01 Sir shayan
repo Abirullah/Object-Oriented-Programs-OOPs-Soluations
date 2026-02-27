@@ -1,0 +1,123 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class LibrarySystem {
+protected:
+    string Title, Author;
+    int ID;
+};
+
+class Book : public LibrarySystem {
+private:
+    int TotalPages;
+    string Genre;
+
+public:
+    void SetValues(string Tittle, string Auther, int id, int totalPages, string genre) {
+        Title = Tittle;
+        Author = Auther;
+        ID = id;
+        TotalPages = totalPages;
+        Genre = genre;
+    }
+
+    void DisplayDetails() {
+        cout << "Title: " << Title << endl
+             << "Author: " << Author << endl
+             << "ID: " << ID << endl
+             << "Total Pages: " << TotalPages << endl
+             << "Genre: " << Genre << endl;
+    }
+};
+
+class Magazine : public LibrarySystem {
+private:
+    int IssueNumber;
+    string MonthOfPub;
+
+public:
+    void SetValues(string Tittle, string Auther, int id, int issueNumber, string monthOfPub) {
+        Title = Tittle;
+        Author = Auther;
+        ID = id;
+        IssueNumber = issueNumber;
+        MonthOfPub = monthOfPub;
+    }
+
+    void DisplayDetails() {
+        cout << "Title: " << Title << endl
+             << "Author: " << Author << endl
+             << "ID: " << ID << endl
+             << "Issue Number: " << IssueNumber << endl
+             << "Month of publication: " << MonthOfPub << endl;
+    }
+};
+
+class AudioBook : public LibrarySystem {
+private:
+    int DurationInSeconds;
+    string NaratorName;
+
+public:
+    void SetValues(string Tittle, string Auther, int id, int durationInSeconds, string naratorName) {
+        Title = Tittle;
+        Author = Auther;
+        ID = id;
+        DurationInSeconds = durationInSeconds;
+        NaratorName = naratorName;
+    }
+
+    void DisplayDetails() {
+        cout << "Title: " << Title << endl
+             << "Author: " << Author << endl
+             << "ID: " << ID << endl
+             << "Length in sec: " << DurationInSeconds << endl
+             << "Narator Name: " << NaratorName << endl;
+    }
+};
+
+int main() {
+    Book b1;
+    b1.SetValues("C++ Fundamentals", "Bjarne", 101, 350, "Programming");
+
+    Book b2;
+    b1.SetValues("OOPs Fundamentals", "Shayan Sir", 1190, 221, "Programming");
+
+    Magazine m1;
+    m1.SetValues("Tech Monthly", "Editorial Team", 201, 45, "January");
+
+     Magazine m2;
+    m1.SetValues("Daily Code", "Just read", 50, 83, "Maech");
+
+    AudioBook a1;
+    a1.SetValues("Deep Work", "Cal Newport", 301, 24000, "Ali Ahmed");
+
+    AudioBook a2;
+    a1.SetValues("shallow Work", "Code Song", 21, 50000, "Shazad Ali");
+
+    cout << "\nBook Details\n";
+    b1.DisplayDetails();
+    
+    cout << "\nBook Details\n";
+     b2.DisplayDetails();
+
+    cout << "\nMagazine Details\n";
+    m1.DisplayDetails();
+
+   cout << "\nMagazine Details\n";
+    m2.DisplayDetails();
+
+    cout << "\nAudioBook Details\n";
+    a1.DisplayDetails();
+
+    cout << "\nAudioBook Details\n";
+    a2.DisplayDetails();
+
+
+
+
+    
+    return 0;
+}
